@@ -13,22 +13,22 @@
     "non_guided": {
       "id": 6,
       "name": "non-guided-full-time-3",
-      "runs": 5474
+      "runs": 5373
     },
     "guided": {
       "id": 7,
       "name": "guided-full-time-3",
-      "runs": 5832
+      "runs": 5731
     },
     "grid_non_guided": {
       "id": 8,
       "name": "grid-non-guided-v3",
-      "runs": 341607
+      "runs": 346487
     },
     "grid_guided": {
       "id": 9,
       "name": "grid-guided-v3",
-      "runs": 209756
+      "runs": 210976
     }
   },
   "dropped_tags": [
@@ -40,19 +40,19 @@
   ],
   "tables": {
     "runs": [
-      552605,
+      558431,
       33
     ],
     "configs": [
-      10064,
+      10136,
       31
     ],
     "config_params": [
-      261335,
+      262966,
       3
     ],
     "run_params": [
-      3362545,
+      3394996,
       3
     ],
     "sms_error_breakdown": [
@@ -60,12 +60,19 @@
       20
     ]
   },
-  "extra": [],
+  "extra": [
+    {
+      "algorithm": "bocd",
+      "tsseg": "0.5.3",
+      "date": "2026-12-28",
+      "note": "grid experiments, Default read from the grid; replaces the Default runs of tsseg 0.3.1"
+    }
+  ],
   "sha256": {
-    "config_params.parquet": "c1a3801f8c8427a6eb66e4e4e8b206d2cff8f27a164df22659b641cfcafab13f",
-    "configs.parquet": "1da11553e976d12f990db41238058068eda7ca8df4f8f1da66e9f1b3b94700ce",
-    "run_params.parquet": "7839705086682b4982850b38dea374fd8eeeb3d58958a1ec119aee39eced210d",
-    "runs.parquet": "b413ac90cb3ca921685918fc2ee5caf31c90c156b8043bf9f0a9b47875ec057b",
+    "config_params.parquet": "0a3d31691050d32e406a21e3f9022b459ebae55885cddc69b2f7a6bec681487c",
+    "configs.parquet": "2d30d2424571a578be69cbaa0b3278866e4512e2979e2ee63158b08994d31520",
+    "run_params.parquet": "6c5260028bec109f8b48200d85aed7685cc2517476c9e8e3949484bd225a680c",
+    "runs.parquet": "a8c643ad6713aba40b538a522f7659867059b528abf97d540e8329993ba06a67",
     "sms_error_breakdown.parquet": "1860b34ae473339da4046abccbe1a956896048fe9c6140fc9f9c0d5253f72a16"
   }
 }

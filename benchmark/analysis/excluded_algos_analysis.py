@@ -1,6 +1,6 @@
 """Extended-scope pool: the methods of ``LIMITED_COVERAGE_ALGOS`` (appendix).
 
-tGLAD, TS-CP2, EAgglo and BOCD (CPD) and Hidalgo (SD) cannot be compared with
+tGLAD, TS-CP2 and EAgglo (CPD) and Hidalgo (SD) cannot be compared with
 the main pool because they produce no result on at least one whole dataset
 (timeouts, out of memory, or, for Hidalgo, multivariate series only). This
 module reports, per (method, dataset, mode), the series completed, the
@@ -63,7 +63,7 @@ MODES: list[tuple[str, str, bool]] = [
 # Algorithms studied here. Hidalgo logs both BiC (CPD) and SMS (SD)
 # metrics, so it appears in both tables (with the appropriate metric)
 # even though it is fundamentally an SD method.
-CPD_SUPPLEMENT = ["tglad", "tscp2", "eagglo", "bocd", "hidalgo"]
+CPD_SUPPLEMENT = ["tglad", "tscp2", "eagglo", "hidalgo"]
 SD_SUPPLEMENT = ["hidalgo"]
 SUPPLEMENT_ALGOS = list(dict.fromkeys(CPD_SUPPLEMENT + SD_SUPPLEMENT))
 assert set(SUPPLEMENT_ALGOS) <= LIMITED_COVERAGE_ALGOS

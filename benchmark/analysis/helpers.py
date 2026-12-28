@@ -349,7 +349,6 @@ LIMITED_COVERAGE_ALGOS: set[str] = {
     "tscp2",
     "eagglo",
     "hidalgo",
-    "bocd",
 }
 
 

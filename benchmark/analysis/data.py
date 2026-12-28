@@ -154,7 +154,8 @@ def guided_from_non_guided(
 # Default runs are those of the Default configuration of
 # configs/algorithm/<algo>.yaml in the grid. ChangeFinder and FLUSS were rerun
 # in both modes (Non-Guided: new selection rule without K; Guided: the given
-# number of change points is reached, and no change point at 0). TIRE was rerun
+# number of change points is reached, and no change point at 0), and so was
+# BOCD (tsseg 0.5.3, see configs/algorithm/bocd.yaml). TIRE was rerun
 # in Non-Guided mode only (new selection rule without K), so its Guided Default
 # runs are those of the Default experiment. ClaSP and CLaP were rerun in Guided
 # mode only (the given number of change points is no longer cut by ClaSP's
@@ -173,6 +174,7 @@ DEFAULT_FROM_GRID = (
     "autoplait",
     "changefinder",
     "fluss",
+    "bocd",
 )
 DEFAULT_FROM_GRID_NG = ("tire",)
 DEFAULT_FROM_GRID_G = ("clasp", "clap")

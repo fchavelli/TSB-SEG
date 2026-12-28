@@ -41,6 +41,7 @@ BLOCKS = [
             "changefinder",
             "pelt",
             "dynp",
+            "bocd",
             "prophet",
             "icid",
             "ggs",
@@ -48,7 +49,7 @@ BLOCKS = [
     ),
     ("CPD, subsequence-based", ["igts", "fluss", "espresso", "tire", "clasp"]),
     ("SD", ["autoplait", "hdp-hsmm", "ticc", "time2state", "e2usd", "clap"]),
-    ("Extended-scope pool", ["bocd", "eagglo", "tscp2", "tglad", "hidalgo"]),
+    ("Extended-scope pool", ["eagglo", "tscp2", "tglad", "hidalgo"]),
 ]
 
 # Parameters the pipeline fills with K in Guided mode, and the K they get.
@@ -61,7 +62,6 @@ _K_SYMBOL = {
 # Methods run in their default configuration only (no grid): the parameters
 # that drive them, shown with their default value.
 _DEFAULT_ONLY = {
-    "bocd": ["hazard_lambda", "cp_prob_threshold", "min_distance"],
     "eagglo": ["alpha", "penalty"],
     "tscp2": ["window_size", "code_size", "epochs", "temperature"],
 }
@@ -125,6 +125,12 @@ _DISPLAY = {
     },
     "window_size": {"suss": "SuSS", "fft": "FFT", "acf": "ACF"},
     "classifier": {"rocket": "ROCKET", "mrhydra": "MR-Hydra"},
+    "hazard_lambda": {  # BOCD: a penalty of log(hazard_lambda) per change
+        "1000.0": r"$10^{3}$",
+        "10000000000.0": r"$10^{10}$",
+        "1e+80": r"$10^{80}$",
+        "1e+300": r"$10^{300}$",
+    },
     "penalty": {"None": "none"},  # EAgglo: no penalty on the number of segments
 }
 
@@ -261,7 +267,7 @@ def build_table(d) -> str:
         r"selection: SuSS, FFT or ACF; L2 norm and ensembling: the multivariate "
         r"adaptations of Appendix~\ref{app:mts_adapt}. tGLAD's default "
         r"runs used 100 epochs, 2000 on ActRecTut, MoCap and SKAB. \#cfg ``-'': "
-        r"default configuration only (BOCD, EAgglo, TS-CP$^2$: main parameters shown); "
+        r"default configuration only (EAgglo, TS-CP$^2$: main parameters shown); "
         r"\emph{n/a}: mode not evaluated.}"
         r"\label{tab:param_grids} \\",
         r"\toprule",
