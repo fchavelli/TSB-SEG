@@ -42,10 +42,10 @@ The four experiments of the paper (`benchmark/configs/benchmark_config_v3.yaml`)
 
 | Experiment | Configurations | Series runs |
 |---|---|---|
-| `non-guided-full-time-3` (Default, Non-Guided) | one per algorithm and dataset | 5,336 |
-| `guided-full-time-3` (Default, Guided) | one per algorithm and dataset | 5,703 |
-| `grid-non-guided-v3` (Grid, Non-Guided) | one per grid cell and dataset | 335,270 |
-| `grid-guided-v3` (Grid, Guided) | one per grid cell and dataset | 206,296 |
+| `non-guided-full-time-3` (Default, Non-Guided) | one per algorithm and dataset | 5,244 |
+| `guided-full-time-3` (Default, Guided) | one per algorithm and dataset | 5,611 |
+| `grid-non-guided-v3` (Grid, Non-Guided) | one per grid cell and dataset | 340,078 |
+| `grid-guided-v3` (Grid, Guided) | one per grid cell and dataset | 207,498 |
 
 Methods rerun in the grid experiments only have no runs in the Default
 experiment of that mode: the analysis reads their Default configuration from
@@ -60,6 +60,37 @@ ChangeFinder and FLUSS (October 2026). Other corrections of
 `tsseg` made between the first campaign and this version were not followed by
 a rerun: a rerun with this version can differ slightly from the published runs
 of the methods concerned.
+
+BOCD is the exception: its published runs (28 December 2026) use `tsseg`
+0.5.3. Version 0.3.1 has an earlier implementation, cubic in time, that
+normalised the change probabilities over time and reduced the channels to
+their L2 norm; the appendix of the paper details what changed. To rerun BOCD,
+install `tsseg==0.5.3` in an environment of its own: `configs/algorithm/bocd.yaml`
+sets parameters that 0.3.1 does not have. The published Gaussian F1 of BOCD is
+the metric of 0.3.1, as for every method (its matching changed later, which
+moves these scores by at most 0.02); the other metrics are identical in both
+versions. As a control, PELT (l2 cost, 8 x BIC) run in the same way with 0.5.3
+reproduces its published scores on each of the 592 series.
+BOCD was timed without the logging of the pipeline, which the published times
+of the other methods include: 0.2 s per series in median for the same PELT
+configuration, about 1 s on ActRecTut and USC-HAD.
+
+Other methods also changed between 0.3.1 and 0.5.3. Their published runs stay
+those of 0.3.1, the version the grids were set for. The effect was measured on
+58 series drawn at random (at most eight per dataset, 15 minutes per run,
+means weighted to the 592 series):
+
+| Method | Default, Non-Guided BiC | Tuned, Non-Guided BiC | Tuned, Guided BiC |
+|---|---|---|---|
+| FLUSS | 0.31 → 0.39 | 0.50 → 0.50 | 0.62 → 0.62 |
+| ChangeFinder | 0.51 → 0.39 | 0.63 → 0.57 | 0.65 → 0.67 |
+| TIRE | 0.47 → 0.39 | 0.65 → 0.61 | not measured |
+| HDP-HSMM | 0.49 → 0.48 | 0.56 → 0.56 | 0.54 → 0.55 |
+
+The Default scores of the 14 other methods that were rerun move by at most
+0.02 (TICC and iCID; no change for most). DynP and AutoPlait were not rerun:
+their computations did not change. The five methods with the highest mean tuned
+BiC on this sample are the same with both versions, in both modes.
 
 ### Nondeterministic methods
 

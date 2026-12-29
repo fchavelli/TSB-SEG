@@ -332,6 +332,18 @@ def resolve_capabilities(
     return supports_univariate, supports_multivariate
 
 
+def resolve_supervision(algo_tags: dict[str, Any]) -> tuple[bool, bool]:
+    """Read whether a detector runs without and with the number of segments.
+
+    tsseg 0.6 renames these two tags ("unsupervised" to "non_guided",
+    "semi_supervised" to "guided"); both names are accepted.
+    """
+
+    non_guided = algo_tags.get("capability:unsupervised", algo_tags.get("capability:non_guided"))
+    guided = algo_tags.get("capability:semi_supervised", algo_tags.get("capability:guided"))
+    return bool(non_guided), bool(guided)
+
+
 def extract_prediction_components(
     prediction: Any,
     series_length: int,

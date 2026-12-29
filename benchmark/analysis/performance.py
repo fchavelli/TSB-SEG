@@ -280,6 +280,7 @@ _SPIDER_STYLE = {
     "dynp": ("#eda100", "X"),
     "ggs": ("#e87ba4", "*"),
     "changefinder": ("#1baf7a", "P"),
+    "bocd": ("#008300", "h"),
     # SD panels
     "clap": ("#2a78d6", "o"),
     "time2state": ("#eda100", "s"),

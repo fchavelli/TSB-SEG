@@ -72,8 +72,8 @@ that implements the methods of the benchmark behind one `fit`/`predict` API.
   as a long-series scalability case study.
 - **26 algorithms** spanning five decades, organised by how they search the
   segmentation and what must stay the same within a segment. A **main pool**
-  of 21 methods (15 CPD, 6 SD) runs on every series and gives the ranking; an
-  **extended-scope pool** gathers the 5 methods that cannot. 13 of them were
+  of 22 methods (16 CPD, 6 SD) runs on every series and gives the ranking; an
+  **extended-scope pool** gathers the 4 methods that cannot. 13 of them were
   absent from existing toolkits and were reimplemented or adapted in `tsseg`.
 - **Two evaluation axes.** Each method runs its **Default** configuration and
   a **parameter grid** (tuned and worst-case scores per dataset, and the
@@ -83,7 +83,7 @@ that implements the methods of the benchmark behind one `fit`/`predict` API.
   Covering and Gaussian F1 for CPD; the State Matching Score (SMS, primary),
   ARI, AMI and WARI for SD. SD methods are also scored on CPD, through the
   change points their labels induce.
-- **Every run is published**: 552,605 series runs of 10,064 configurations,
+- **Every run is published**: 558,431 series runs of 10,136 configurations,
   as Parquet tables from which `make paper` rebuilds every figure and table of
   the paper in minutes.
 
@@ -122,9 +122,9 @@ that implements the methods of the benchmark behind one `fit`/`predict` API.
 
 | Pool | Task | Algorithms |
 | --- | --- | --- |
-| Main | CPD (15) | [AMOC](https://fchavelli.github.io/tsseg/detectors/amoc.html), [BinSeg](https://fchavelli.github.io/tsseg/detectors/binseg.html), [BottomUp](https://fchavelli.github.io/tsseg/detectors/bottomup.html), [ChangeFinder](https://fchavelli.github.io/tsseg/detectors/changefinder.html), [ClaSP](https://fchavelli.github.io/tsseg/detectors/clap.html), [DynP](https://fchavelli.github.io/tsseg/detectors/dynp.html), [ESPRESSO](https://fchavelli.github.io/tsseg/detectors/espresso.html), [FLUSS](https://fchavelli.github.io/tsseg/detectors/fluss.html), [GGS](https://fchavelli.github.io/tsseg/detectors/ggs.html), [iCID](https://fchavelli.github.io/tsseg/detectors/icid.html), [IGTS](https://fchavelli.github.io/tsseg/detectors/igts.html), [PELT](https://fchavelli.github.io/tsseg/detectors/pelt.html), [Prophet](https://fchavelli.github.io/tsseg/detectors/prophet.html), [TIRE](https://fchavelli.github.io/tsseg/detectors/tire.html), [Window](https://fchavelli.github.io/tsseg/detectors/window.html) |
+| Main | CPD (16) | [AMOC](https://fchavelli.github.io/tsseg/detectors/amoc.html), [BinSeg](https://fchavelli.github.io/tsseg/detectors/binseg.html), [BOCD](https://fchavelli.github.io/tsseg/detectors/bocd.html), [BottomUp](https://fchavelli.github.io/tsseg/detectors/bottomup.html), [ChangeFinder](https://fchavelli.github.io/tsseg/detectors/changefinder.html), [ClaSP](https://fchavelli.github.io/tsseg/detectors/clap.html), [DynP](https://fchavelli.github.io/tsseg/detectors/dynp.html), [ESPRESSO](https://fchavelli.github.io/tsseg/detectors/espresso.html), [FLUSS](https://fchavelli.github.io/tsseg/detectors/fluss.html), [GGS](https://fchavelli.github.io/tsseg/detectors/ggs.html), [iCID](https://fchavelli.github.io/tsseg/detectors/icid.html), [IGTS](https://fchavelli.github.io/tsseg/detectors/igts.html), [PELT](https://fchavelli.github.io/tsseg/detectors/pelt.html), [Prophet](https://fchavelli.github.io/tsseg/detectors/prophet.html), [TIRE](https://fchavelli.github.io/tsseg/detectors/tire.html), [Window](https://fchavelli.github.io/tsseg/detectors/window.html) |
 | Main | SD (6) | [AutoPlait](https://fchavelli.github.io/tsseg/detectors/autoplait.html), [CLaP](https://fchavelli.github.io/tsseg/detectors/clap.html), [E2USD](https://fchavelli.github.io/tsseg/detectors/e2usd.html), [HDP-HSMM](https://fchavelli.github.io/tsseg/detectors/hdp_hsmm.html), [TICC](https://fchavelli.github.io/tsseg/detectors/ticc.html), [Time2State](https://fchavelli.github.io/tsseg/detectors/time2state.html) |
-| Extended scope | CPD (4) | [BOCD](https://fchavelli.github.io/tsseg/detectors/bocd.html), [E-Agglo](https://fchavelli.github.io/tsseg/detectors/eagglo.html), [tGLAD](https://fchavelli.github.io/tsseg/detectors/tglad.html), [TS-CP2](https://fchavelli.github.io/tsseg/detectors/tscp2.html) |
+| Extended scope | CPD (3) | [E-Agglo](https://fchavelli.github.io/tsseg/detectors/eagglo.html), [tGLAD](https://fchavelli.github.io/tsseg/detectors/tglad.html), [TS-CP2](https://fchavelli.github.io/tsseg/detectors/tscp2.html) |
 | Extended scope | SD (1) | [Hidalgo](https://fchavelli.github.io/tsseg/detectors/hidalgo.html) |
 
 Each name links to the documentation page of the detector in `tsseg`, with
@@ -218,7 +218,7 @@ nondeterministic methods and the known deviations.
 
 ## Software versions
 
-- [`tsseg` 0.3.1](https://pypi.org/project/tsseg/0.3.1/), installed by `pip install -e .` (see `pyproject.toml`).
+- [`tsseg` 0.3.1](https://pypi.org/project/tsseg/0.3.1/), installed by `pip install -e .` (see `pyproject.toml`); BOCD ran with 0.5.3 (see `REPRODUCIBILITY.md`).
   The methods that need PyTorch, TensorFlow, Prophet or stumpy come with
   `pip install -e ".[methods]"`.
 - Python 3.12; `environment.yml` pins the versions of the cluster environment

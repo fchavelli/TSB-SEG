@@ -50,6 +50,15 @@ def test_dataset_config_composes(hydra_configs, dataset):
     assert cfg.dataset.loader._target_ == "tsbseg.data_loading.loaders.load_dataset"
 
 
+@pytest.mark.parametrize("names", [("unsupervised", "semi_supervised"), ("non_guided", "guided")])
+def test_supervision_tags_of_both_tsseg_versions(names):
+    from tsbseg.utils.main_helpers import resolve_supervision
+
+    tags = {f"capability:{names[0]}": True, f"capability:{names[1]}": False}
+    assert resolve_supervision(tags) == (True, False)
+    assert resolve_supervision({}) == (False, False)
+
+
 def test_default_run_is_logged(hydra_configs, tmp_path, monkeypatch):
     import mlflow
 

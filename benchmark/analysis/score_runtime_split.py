@@ -28,10 +28,11 @@ METRIC_CPD = "bidirectional_covering_score"
 METRIC_SD = "state_matching_score"
 RUNTIME_COL = "execution_time_seconds"
 
-# The 17 methods with at least one configuration that ran every PAMAP2 series
+# The 18 methods with at least one configuration that ran every PAMAP2 series
 # (DynP: Guided only).
 SCALES_ALGOS = {
     "binseg",
+    "bocd",
     "bottomup",
     "changefinder",
     "prophet",

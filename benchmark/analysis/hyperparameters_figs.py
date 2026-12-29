@@ -67,6 +67,7 @@ SHORT_NAME = {
     "delta_threshold": "delta_thr",
     "changepoint_prior_scale": "prior",
     "prominence_threshold": "prom_thr",
+    "hazard_lambda": "hazard",
 }
 
 SHORT_VALUE = {
@@ -91,6 +92,8 @@ def _short_val(val) -> str:
         v = float(s)
     except ValueError:
         return s
+    if v >= 1e6:
+        return f"1e{round(np.log10(v))}"  # BOCD: hazard_lambda up to 1e300
     if v.is_integer():
         return str(int(v))
     if 0 < v < 1 and (1 / v).is_integer() and int(1 / v) & (int(1 / v) - 1) == 0:
