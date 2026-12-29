@@ -64,7 +64,7 @@ of the methods concerned.
 BOCD is the exception: its published runs (28 December 2026) use `tsseg`
 0.5.3. Version 0.3.1 has an earlier implementation, cubic in time, that
 normalised the change probabilities over time and reduced the channels to
-their L2 norm; the appendix of the paper details what changed. To rerun BOCD,
+their L2 norm; the appendix of the paper sums this up. To rerun BOCD,
 install `tsseg==0.5.3` in an environment of its own: `configs/algorithm/bocd.yaml`
 sets parameters that 0.3.1 does not have. The published Gaussian F1 of BOCD is
 the metric of 0.3.1, as for every method (its matching changed later, which
