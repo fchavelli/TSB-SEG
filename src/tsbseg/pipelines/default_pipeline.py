@@ -43,6 +43,7 @@ from tsbseg.utils.main_helpers import (
     resolve_capabilities,
     resolve_experiment_cfg,
     resolve_parent_deadline,
+    resolve_supervision,
 )
 
 # ── Styled logging helpers ────────────────────────────────────────────
@@ -769,8 +770,7 @@ def run_single_experiment(
             _log_warn("No _target_ in algorithm config; assuming empty tags.")
             algo_tags = {}
     supports_uni, supports_multi = resolve_capabilities(algo_tags)
-    supports_unsupervised = bool(algo_tags.get("capability:unsupervised", False))
-    supports_semi = bool(algo_tags.get("capability:semi_supervised", False))
+    supports_unsupervised, supports_semi = resolve_supervision(algo_tags)
     returns_dense = bool(algo_tags.get("returns_dense", False))
 
     configured_semi = bool(algorithm_conf.get("semi_supervised", False))

@@ -71,6 +71,26 @@ the metric of 0.3.1, as for every method (its matching changed later, which
 moves these scores by at most 0.02); the other metrics are identical in both
 versions. As a control, PELT (l2 cost, 8 x BIC) run in the same way with 0.5.3
 reproduces its published scores on each of the 592 series.
+BOCD was timed without the logging of the pipeline, which the published times
+of the other methods include: 0.2 s per series in median for the same PELT
+configuration, about 1 s on ActRecTut and USC-HAD.
+
+Other methods also changed between 0.3.1 and 0.5.3. Their published runs stay
+those of 0.3.1, the version the grids were set for. The effect was measured on
+58 series drawn at random (at most eight per dataset, 15 minutes per run,
+means weighted to the 592 series):
+
+| Method | Default, Non-Guided BiC | Tuned, Non-Guided BiC | Tuned, Guided BiC |
+|---|---|---|---|
+| FLUSS | 0.31 → 0.39 | 0.50 → 0.50 | 0.62 → 0.62 |
+| ChangeFinder | 0.51 → 0.39 | 0.63 → 0.57 | 0.65 → 0.67 |
+| TIRE | 0.47 → 0.39 | 0.65 → 0.61 | not measured |
+| HDP-HSMM | 0.49 → 0.48 | 0.56 → 0.56 | 0.54 → 0.55 |
+
+The Default scores of the 14 other methods that were rerun move by at most
+0.02 (TICC and iCID; no change for most). DynP and AutoPlait were not rerun:
+their computations did not change. The five methods with the highest mean tuned
+BiC on this sample are the same with both versions, in both modes.
 
 ### Nondeterministic methods
 
