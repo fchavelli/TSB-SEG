@@ -57,8 +57,8 @@ FS_NAME = 4.9  # method names in (a, b)
 FS_SD_NAME = 5.5  # method names in (c)
 FS_TAG = 4.8  # NG / G tags in (c)
 
-# SD algorithms grouped as in the taxonomy: segment-based, representation-
-# based, model-based (Hidalgo, extended scope, last).
+# SD algorithms grouped by search procedure, as in the taxonomy: segment then
+# group, window clustering, state sequence (Hidalgo, extended scope, last).
 SD_ORDER = ["clap", "time2state", "e2usd", "hdp-hsmm", "ticc", "autoplait", "hidalgo"]
 SUPS = (("unsupervised", "NG"), ("semi_supervised", "G"))
 

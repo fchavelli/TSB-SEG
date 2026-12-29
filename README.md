@@ -48,9 +48,9 @@ the same metrics and the same tuning budget.
   recognise that the three walking segments, and the two punching ones, are the same state.</sub>
 </p>
 
-This repository holds the code, configurations and results of the paper. It is
-frozen on the paper and changes only through errata (tagged `v1.0.x`); new
-results and methods go to the online benchmark, not here. Every algorithm and
+This repository holds the code, configurations and results of the paper. It
+follows the paper and changes only when the paper is corrected; new results and
+methods go to the online benchmark, not here. Every algorithm and
 metric comes from [`tsseg`](https://github.com/fchavelli/tsseg), the library
 that implements the methods of the benchmark behind one `fit`/`predict` API.
 
@@ -165,7 +165,7 @@ re-annotation.
 | `src/tsbseg/` | Experiment pipelines (Hydra + MLflow): Default and grid runs, Non-Guided and Guided modes, per-series timeouts |
 | `configs/` | Hydra configurations: every algorithm (default instance and grid), dataset, metric and experiment of the paper |
 | `benchmark/analysis/` | Code of every figure and table of the paper (`python -m analysis.paper`) |
-| `benchmark/configs/`, `benchmark/typology.json` | Experiments read by the analysis, taxonomy of the methods |
+| `benchmark/configs/`, `benchmark/typology.json` | Experiments read by the analysis; task and search procedure of each method, as in the taxonomy |
 | `benchmark/datasets/` | Per-series features and domains |
 | `scripts/` | Data download, rebuild of the results database, SMS error breakdown |
 | `results/` | Results of every run of the paper (Parquet, CC BY 4.0) |

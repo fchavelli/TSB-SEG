@@ -29,10 +29,10 @@ from tsbseg.utils.main_helpers import (
     STATE_COUNT_PARAM_ALIASES,
 )
 
-# Rows of the table, in the order of the taxonomy (Section 3.1).
+# Rows of the table: main pool by task, then the extended-scope pool.
 BLOCKS = [
     (
-        "CPD, distribution-based",
+        "CPD",
         [
             "amoc",
             "binseg",
@@ -45,9 +45,13 @@ BLOCKS = [
             "prophet",
             "icid",
             "ggs",
+            "igts",
+            "fluss",
+            "espresso",
+            "tire",
+            "clasp",
         ],
     ),
-    ("CPD, subsequence-based", ["igts", "fluss", "espresso", "tire", "clasp"]),
     ("SD", ["autoplait", "hdp-hsmm", "ticc", "time2state", "e2usd", "clap"]),
     ("Extended-scope pool", ["eagglo", "tscp2", "tglad", "hidalgo"]),
 ]
