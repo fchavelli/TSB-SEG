@@ -98,10 +98,13 @@ that implements the methods of the benchmark behind one `fit`/`predict` API.
    segments (a clustering bottleneck) or from over-segmentation.
 3. **Data characteristics should guide the choice.** For CPD, the fast
    penalised detectors (PELT, BinSeg, BottomUp; DynP when the number of change
-   points is known) are the safest choice and scale to long series; ClaSP is
-   preferable on univariate series with few events. For SD, CLaP leads on
-   simple series, Time2State and E2USD on complex multivariate and long ones.
-   Tuning a single window, penalty or threshold captures most of the gain.
+   points is known) are the safest choice and scale to long series. BOCD, a
+   Bayesian formulation of the same search as PELT, comes close behind them
+   (Non-Guided tuned BiC of 0.67, against 0.68 to 0.69) once its prior is set
+   as a penalty. ClaSP is preferable on univariate series with few events. For
+   SD, CLaP leads on simple series, Time2State and E2USD on complex
+   multivariate and long ones. Tuning a single window, penalty or threshold
+   captures most of the gain.
 
 <p align="center">
   <img src="assets/results.png" alt="Mean tuned, median, worst-case and default scores of every main-pool method: BiC for change point detection (left), SMS for state detection (right), Non-Guided mode" width="820">
@@ -122,7 +125,7 @@ that implements the methods of the benchmark behind one `fit`/`predict` API.
 
 | Pool | Task | Algorithms |
 | --- | --- | --- |
-| Main | CPD (16) | [AMOC](https://fchavelli.github.io/tsseg/detectors/amoc.html), [BinSeg](https://fchavelli.github.io/tsseg/detectors/binseg.html), [BOCD](https://fchavelli.github.io/tsseg/detectors/bocd.html), [BottomUp](https://fchavelli.github.io/tsseg/detectors/bottomup.html), [ChangeFinder](https://fchavelli.github.io/tsseg/detectors/changefinder.html), [ClaSP](https://fchavelli.github.io/tsseg/detectors/clap.html), [DynP](https://fchavelli.github.io/tsseg/detectors/dynp.html), [ESPRESSO](https://fchavelli.github.io/tsseg/detectors/espresso.html), [FLUSS](https://fchavelli.github.io/tsseg/detectors/fluss.html), [GGS](https://fchavelli.github.io/tsseg/detectors/ggs.html), [iCID](https://fchavelli.github.io/tsseg/detectors/icid.html), [IGTS](https://fchavelli.github.io/tsseg/detectors/igts.html), [PELT](https://fchavelli.github.io/tsseg/detectors/pelt.html), [Prophet](https://fchavelli.github.io/tsseg/detectors/prophet.html), [TIRE](https://fchavelli.github.io/tsseg/detectors/tire.html), [Window](https://fchavelli.github.io/tsseg/detectors/window.html) |
+| Main | CPD (16) | [AMOC](https://fchavelli.github.io/tsseg/detectors/amoc.html), [BinSeg](https://fchavelli.github.io/tsseg/detectors/binseg.html), [BOCD](https://fchavelli.github.io/tsseg/detectors/bocd.html), [BottomUp](https://fchavelli.github.io/tsseg/detectors/bottomup.html), [ChangeFinder](https://fchavelli.github.io/tsseg/detectors/changefinder.html), [ClaSP](https://fchavelli.github.io/tsseg/detectors/clasp.html), [DynP](https://fchavelli.github.io/tsseg/detectors/dynp.html), [ESPRESSO](https://fchavelli.github.io/tsseg/detectors/espresso.html), [FLUSS](https://fchavelli.github.io/tsseg/detectors/fluss.html), [GGS](https://fchavelli.github.io/tsseg/detectors/ggs.html), [iCID](https://fchavelli.github.io/tsseg/detectors/icid.html), [IGTS](https://fchavelli.github.io/tsseg/detectors/igts.html), [PELT](https://fchavelli.github.io/tsseg/detectors/pelt.html), [Prophet](https://fchavelli.github.io/tsseg/detectors/prophet.html), [TIRE](https://fchavelli.github.io/tsseg/detectors/tire.html), [Window](https://fchavelli.github.io/tsseg/detectors/window.html) |
 | Main | SD (6) | [AutoPlait](https://fchavelli.github.io/tsseg/detectors/autoplait.html), [CLaP](https://fchavelli.github.io/tsseg/detectors/clap.html), [E2USD](https://fchavelli.github.io/tsseg/detectors/e2usd.html), [HDP-HSMM](https://fchavelli.github.io/tsseg/detectors/hdp_hsmm.html), [TICC](https://fchavelli.github.io/tsseg/detectors/ticc.html), [Time2State](https://fchavelli.github.io/tsseg/detectors/time2state.html) |
 | Extended scope | CPD (3) | [E-Agglo](https://fchavelli.github.io/tsseg/detectors/eagglo.html), [tGLAD](https://fchavelli.github.io/tsseg/detectors/tglad.html), [TS-CP2](https://fchavelli.github.io/tsseg/detectors/tscp2.html) |
 | Extended scope | SD (1) | [Hidalgo](https://fchavelli.github.io/tsseg/detectors/hidalgo.html) |
@@ -130,6 +133,11 @@ that implements the methods of the benchmark behind one `fit`/`predict` API.
 Each name links to the documentation page of the detector in `tsseg`, with
 its parameters and original paper. `configs/algorithm/` holds the Default
 configuration and the parameter grid of each one.
+
+BOCD joined the main pool on 28 December 2026. The implementation of `tsseg`
+0.3.1 was cubic in time and completed only 85 of the 592 series, so BOCD was
+in the extended scope; that of `tsseg` 0.5.3 completes them all, in at most
+7.5 s each. The appendix of the paper explains what changed.
 
 ## Datasets
 
@@ -206,6 +214,15 @@ The four experiments of the paper are:
 | `experiment=grid_unsupervised_v3` | `grid-non-guided-v3` | Grid, Non-Guided |
 | `experiment=grid_supervised_v3` | `grid-guided-v3` | Grid, Guided |
 
+BOCD needs `tsseg` 0.5.3, in an environment of its own (`pip` warns that this
+repository pins 0.3.1, which the other methods use):
+
+```bash
+conda create --name tsbseg-bocd --clone tsbseg && conda activate tsbseg-bocd
+pip install tsseg==0.5.3
+python src/tsbseg/main.py algorithm=bocd dataset=mocap experiment=unsupervised
+```
+
 A grid experiment expands the `tunable_parameters` of the algorithm config
 into a Cartesian product and runs one job per configuration; on a SLURM
 cluster, add `hydra/launcher=slurm` (edit `configs/hydra/launcher/slurm.yaml`
@@ -218,9 +235,12 @@ nondeterministic methods and the known deviations.
 
 ## Software versions
 
-- [`tsseg` 0.3.1](https://pypi.org/project/tsseg/0.3.1/), installed by `pip install -e .` (see `pyproject.toml`); BOCD ran with 0.5.3 (see `REPRODUCIBILITY.md`).
+- [`tsseg` 0.3.1](https://pypi.org/project/tsseg/0.3.1/), installed by `pip install -e .` (see `pyproject.toml`).
   The methods that need PyTorch, TensorFlow, Prophet or stumpy come with
   `pip install -e ".[methods]"`.
+- [`tsseg` 0.5.3](https://pypi.org/project/tsseg/0.5.3/) for BOCD only.
+  [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) measures how the scores of the
+  other methods move between these two versions.
 - Python 3.12; `environment.yml` pins the versions of the cluster environment
   that ran the experiments, `requirements-analysis.txt` those of the
   environment that drew the figures.
